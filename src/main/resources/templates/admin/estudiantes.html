@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Betta Admin | Gestión de Estudiantes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: white; min-height: 100vh; font-family: 'Poppins', sans-serif; }
+        .glass-card { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 25px; margin-bottom: 30px; }
+        .table-glass { color: white; background: rgba(255, 255, 255, 0.02); border-radius: 15px; overflow: hidden; }
+        .table-glass th { background: rgba(0, 212, 255, 0.2); color: #00d4ff; border: none; }
+        .table-glass td { border-color: rgba(255, 255, 255, 0.05); vertical-align: middle; }
+        .form-control { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); color: white; border-radius: 10px; }
+        .form-control:focus { background: rgba(255, 255, 255, 0.15); color: white; border-color: #00d4ff; box-shadow: none; }
+        .btn-add { background: #00d4ff; color: #1a1a2e; font-weight: bold; border: none; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <div th:replace="~{/navbar :: nav}"></div>
+
+    <div class="container pb-5 mt-4">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="glass-card shadow">
+                    <h4 class="fw-bold mb-4 text-info">Registrar Alumno</h4>
+                    <form th:action="@{/admin/estudiantes/guardar}" th:object="${estudiante}" method="post">
+                        <div class="mb-3">
+                            <label class="form-label small opacity-75">RUT</label>
+                            <input type="text" th:field="*{rut}" class="form-control" placeholder="12.345.678-9" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small opacity-75">Nombre</label>
+                            <input type="text" th:field="*{nombre}" class="form-control" required>
+                        </div>
+                        <div class="row">
+                            <div class="col-6 mb-3">
+                                <label class="form-label small opacity-75">A. Paterno</label>
+                                <input type="text" th:field="*{apellidoPaterno}" class="form-control" required>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <label class="form-label small opacity-75">A. Materno</label>
+                                <input type="text" th:field="*{apellidoMaterno}" class="form-control">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small opacity-75">Email Institucional</label>
+                            <input type="email" th:field="*{email}" class="form-control" placeholder="alumno@untec.cl" required>
+                        </div>
+                        <button type="submit" class="btn btn-add w-100 fw-bold mt-2">Dar de Alta</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-md-8">
+                <div class="glass-card shadow">
+                    <h4 class="fw-bold mb-4">Alumnos Registrados</h4>
+                    <div class="table-responsive">
+                        <table class="table table-glass mb-0">
+                            <thead>
+                                <tr>
+                                    <th>RUT</th>
+                                    <th>Nombre Completo</th>
+                                    <th>Email</th>
+                                    <th>Cursos</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="e : ${estudiantes}">
+                                    <td th:text="${e.rut}" class="opacity-50 text-nowrap">RUT</td>
+                                    <td th:text="${e.nombre + ' ' + e.apellidoPaterno}" class="fw-bold">Nombre</td>
+                                    <td th:text="${e.email}" class="small">Email</td>
+                                    <td>
+                                        <span class="badge bg-info text-dark" th:text="${#lists.size(e.cursos)}">0</span>
+                                    </td>
+                                    <td>
+                                        <a th:href="@{/admin/estudiantes/eliminar/{id}(id=${e.id})}" 
+                                           class="btn btn-sm btn-link text-danger p-0"
+                                           onclick="return confirm('¿Eliminar alumno?')">Borrar</a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Betta | Mi Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.07);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --accent: #00d4ff;
+        }
+        body {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=2070') no-repeat center center fixed;
+            background-size: cover; color: white; font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+        }
+        .main-overlay { padding: 40px 0; }
+        
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        .btn-glass-info {
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            transition: 0.3s;
+        }
+        .btn-glass-info:hover { background: var(--accent); color: #000; box-shadow: 0 0 15px var(--accent); }
+        
+        .table { color: white; border-color: var(--glass-border); }
+        .table thead { background: rgba(255,255,255,0.05); }
+    </style>
+</head>
+<body>
+    <div class="main-overlay">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-5">
+                <h1 class="fw-bold">Hola, <span th:text="${alumno.nombre}" style="color: var(--accent);">Estudiante</span></h1>
+                
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit" class="btn btn-outline-danger btn-sm px-4">Cerrar Sesión</button>
+                </form>
+            </div>
+
+            <div th:if="${param.exito}" class="alert alert-success bg-success text-white border-0 glass-card" style="background: rgba(40,167,69,0.2) !important;">
+                ¡Inscripción exitosa! El curso ya aparece en tu lista.
+            </div>
+
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="glass-card">
+                        <h4 class="mb-4 text-info">Mi Perfil</h4>
+                        <div class="mb-3">
+                            <small class="opacity-50 d-block">RUT</small>
+                            <span class="fs-5" th:text="${alumno.rut}">12.345.678-9</span>
+                        </div>
+                        <div class="mb-4">
+                            <small class="opacity-50 d-block">Email Institucional</small>
+                            <span th:text="${alumno.email}">alumno@untec.cl</span>
+                        </div>
+                        <hr class="opacity-25">
+                        <a th:href="@{/portal/perfil}" class="btn btn-glass-info w-100 fw-bold">Editar Mis Datos</a>
+                        <a th:href="@{/portal/catalogo}" class="btn btn-outline-light w-100 mt-2 btn-sm">Ver Catálogo de Cursos</a>
+                    </div>
+                </div>
+
+                <div class="col-md-8">
+                    <div class="glass-card">
+                        <h4 class="mb-4">Mis Cursos Activos</h4>
+                        <div th:if="${#lists.isEmpty(misCursos)}" class="py-4 text-center opacity-75">
+                            <p>No tienes cursos inscritos actualmente.</p>
+                            <a th:href="@{/portal/catalogo}" class="btn btn-sm btn-info">Ir al Catálogo</a>
+                        </div>
+                        
+                        <div class="table-responsive" th:if="${not #lists.isEmpty(misCursos)}">
+                            <table class="table align-middle">
+                                <thead class="small text-info text-uppercase">
+                                    <tr>
+                                        <th>SENCE</th>
+                                        <th>Curso</th>
+                                        <th class="text-end">Acción</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="curso : ${misCursos}">
+                                        <td th:text="${curso.codigoSence}">0000</td>
+                                        <td class="fw-bold" th:text="${curso.nombre}">Curso Java</td>
+                                        <td class="text-end">
+                                            <a href="#" class="btn btn-sm btn-outline-info">Ver Material</a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="glass-card">
+                        <h4 class="mb-4">Calificaciones Recientes</h4>
+                        <div class="table-responsive">
+                            <table class="table align-middle">
+                                <thead class="small text-info text-uppercase">
+                                    <tr>
+                                        <th>Evaluación</th>
+                                        <th>Curso</th>
+                                        <th class="text-center">Nota</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="eva : ${evaluaciones}">
+                                        <td th:text="${eva.nombreEvaluacion}">Módulo 1</td>
+                                        <td th:text="${eva.curso.nombre}" class="small opacity-75">Curso</td>
+                                        <td class="text-center">
+                                            <span class="fw-bold fs-5" 
+                                                  th:classappend="${eva.nota >= 4.0 ? 'text-success' : 'text-danger'}"
+                                                  th:text="${#numbers.formatDecimal(eva.nota, 1, 1)}">7.0</span>
+                                        </td>
+                                    </tr>
+                                    <tr th:if="${#lists.isEmpty(evaluaciones)}">
+                                        <td colspan="3" class="text-center opacity-50 py-3">Sin notas registradas.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

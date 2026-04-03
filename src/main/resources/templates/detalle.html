@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle Curso | Betta</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover; background-attachment: fixed;
+            font-family: 'Poppins', sans-serif; color: white; min-height: 100vh;
+        }
+        .navbar-glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px; color: #333; border: none; padding: 40px;
+        }
+        .form-label { font-weight: 600; color: #003399; }
+        .btn-success { background: #198754; border-radius: 12px; font-weight: 600; padding: 12px 30px; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-glass mb-5 w-100">
+        <div class="container">
+            <a class="navbar-brand fw-bold" th:href="@{/}">BETTA ACADÉMICO</a>
+        </div>
+    </nav>
+
+    <div class="container pb-5">
+        <div class="card glass-card shadow-lg col-md-10 mx-auto">
+            <h3 class="text-primary fw-bold border-bottom pb-3 mb-4">Edición de Curso</h3>
+            <form th:action="@{/guardarCurso}" th:object="${curso}" method="post" class="row g-4">
+                <input type="hidden" th:field="*{id}">
+                
+                <div class="col-md-8">
+                    <label class="form-label">Nombre del Curso</label>
+                    <input type="text" th:field="*{nombre}" class="form-control" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Código</label>
+                    <input type="text" th:field="*{codigo}" class="form-control" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Horas Totales</label>
+                    <input type="number" th:field="*{horas}" class="form-control" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Fecha de Inicio</label>
+                    <input type="date" th:field="*{fechaInicio}" class="form-control" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Inscritos Actuales</label>
+                    <input type="number" th:field="*{totalInscritos}" class="form-control">
+                </div>
+                <div class="col-md-12">
+                    <label class="form-label">Relator Asignado</label>
+                    <input type="text" th:field="*{relator}" class="form-control" placeholder="Nombre del docente">
+                </div>
+
+                <div class="col-12 d-flex justify-content-between mt-5">
+                    <a th:href="@{/}" class="btn btn-outline-secondary px-4 rounded-pill">Volver al Panel</a>
+                    <button type="submit" class="btn btn-success shadow">Guardar Cambios</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

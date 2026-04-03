@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Betta | Panel de Gestión</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: url('https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=2070') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .main-overlay {
+            background: rgba(0, 0, 0, 0.7);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .hero-section {
+            padding: 80px 0;
+            text-align: center;
+        }
+        .glass-card-menu {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 45px 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: white;
+            display: block;
+            height: 100%;
+        }
+        .glass-card-menu:hover {
+            transform: translateY(-10px);
+            border-color: #00d4ff;
+            color: #00d4ff;
+        }
+        .icon-box {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-overlay">
+
+    <!-- Navbar -->
+    <div th:replace="~{navbar :: nav}"></div>
+
+    <!-- Hero -->
+    <div class="container hero-section">
+        <h1 class="fw-bold">
+            Bienvenido a la plataforma 
+            <span style="color: #00d4ff;">Betta</span>
+        </h1>
+
+        <p class="lead opacity-75 mb-5">
+            Seleccione un módulo de gestión institucional
+        </p>
+
+        <div class="row g-4 justify-content-center">
+
+            <!-- Cursos -->
+            <div class="col-md-4">
+                <a th:href="@{/admin/cursos}" class="glass-card-menu">
+                    <span class="icon-box">📚</span>
+                    <h3>Cursos</h3>
+                    <p>Gestión de códigos SENCE y programas académicos.</p>
+                </a>
+            </div>
+
+            <!-- Estudiantes -->
+            <div class="col-md-4">
+                <a th:href="@{/admin/estudiantes}" class="glass-card-menu">
+                    <span class="icon-box">👥</span>
+                    <h3>Estudiantes</h3>
+                    <p>Registro de alumnos y perfiles institucionales.</p>
+                </a>
+            </div>
+
+            <!-- Relatores -->
+            <div class="col-md-4">
+                <a th:href="@{/admin/relatores}" class="glass-card-menu">
+                    <span class="icon-box">👨‍🏫</span>
+                    <h3>Relatores</h3>
+                    <p>Gestión de docentes y especialidades.</p>
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

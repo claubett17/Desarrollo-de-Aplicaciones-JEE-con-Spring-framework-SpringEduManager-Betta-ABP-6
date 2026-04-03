@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Betta Admin | Gestión de Relatores</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: white; min-height: 100vh; font-family: 'Poppins', sans-serif; }
+        .glass-card { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 25px; margin-bottom: 30px; }
+        .table-glass { color: white; background: rgba(255, 255, 255, 0.02); border-radius: 15px; overflow: hidden; }
+        .table-glass th { background: rgba(0, 212, 255, 0.2); color: #00d4ff; border: none; }
+        .table-glass td { border-color: rgba(255, 255, 255, 0.05); vertical-align: middle; }
+        .form-control { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); color: white; border-radius: 10px; }
+        .form-control:focus { background: rgba(255, 255, 255, 0.15); color: white; border-color: #00d4ff; box-shadow: none; }
+        .btn-add { background: #00d4ff; color: #1a1a2e; font-weight: bold; border: none; border-radius: 10px; }
+        .btn-assign { background: #00d4ff; color: #1a1a2e; font-weight: 600; border-radius: 8px; border: none; transition: 0.3s; }
+        .btn-assign:hover { background: #00b8e6; transform: scale(1.05); color: #1a1a2e; }
+    </style>
+</head>
+<body>
+
+    <div th:replace="~{/navbar :: nav}"></div>
+
+    <div class="container pb-5 mt-4">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="glass-card shadow">
+                    <h4 class="fw-bold mb-4 text-info">Nuevo Relator Betta</h4>
+                    <form th:action="@{/admin/relatores/guardar}" th:object="${relator}" method="post">
+                        <input type="hidden" th:field="*{id}">
+                        
+                        <div class="mb-3">
+                            <label class="form-label small opacity-75">Nombre Completo</label>
+                            <input type="text" th:field="*{nombre}" class="form-control" placeholder="Ej: Dr. Smith" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label small opacity-75">Especialidad</label>
+                            <input type="text" th:field="*{especialidad}" class="form-control" placeholder="Ej: Backend Java" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-add w-100 fw-bold mt-2">Registrar en Betta</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-md-8">
+                <div class="glass-card shadow">
+                    <h4 class="fw-bold mb-4">Staff de Relatores Betta</h4>
+                    <div class="table-responsive">
+                        <table class="table table-glass mb-0">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Relator</th>
+                                    <th>Especialidad</th>
+                                    <th class="text-center">Cursos</th>
+                                    <th class="text-center">Gestión</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="r : ${relatores}">
+                                    <td th:text="${r.id}" class="opacity-50">1</td>
+                                    <td th:text="${r.nombre}" class="fw-bold">Nombre</td>
+                                    <td th:text="${r.especialidad}">Especialidad</td>
+                                    <td class="text-center">
+                                        <span class="badge bg-info text-dark px-3" th:text="${#lists.size(r.cursos)}">0</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="d-flex justify-content-center gap-2">
+                                            <a th:href="@{/admin/cursos}" class="btn btn-sm btn-assign px-3">
+                                                ➕ Asignar
+                                            </a>
+                                            
+                                            <a th:href="@{/admin/relatores/eliminar/{id}(id=${r.id})}" 
+                                               class="btn btn-sm btn-outline-danger"
+                                               onclick="return confirm('¿Eliminar relator de Betta?')">
+                                               Borrar
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
