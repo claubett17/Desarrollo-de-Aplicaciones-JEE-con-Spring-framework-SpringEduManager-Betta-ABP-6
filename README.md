@@ -18,8 +18,6 @@ Recorrido funcional de la aplicación, arquitectura del código y flujo de datos
 
 **[Acceso al repositorio en GitHub](https://github.com/claubett17/Desarrollo-de-Aplicaciones-JEE-con-Spring-framework-SpringEduManager-Betta-ABP-6.git)**
 
-https://github.com/claubett17/Desarrollo-de-Aplicaciones-JEE-con-Spring-framework-SpringEduManager-Betta-ABP-6.git
-
 ---
 
 ## Stack Tecnológico
@@ -149,7 +147,7 @@ Recursos y Vistas (src/main/resources)
 
 ### Autora del Desarrollo
 
-##**Claudia Bettancourt**
+**Claudia Bettancourt**
 
 **Desarrolladora Java Full Stack**
 
